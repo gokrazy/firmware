@@ -42,7 +42,10 @@ jobs:
         GOPROXY=direct go install github.com/gokrazy/autoupdate/cmd/...@latest
         GOPROXY=direct go install github.com/gokrazy/tools/cmd/gok@latest
         gok -i bakery add .
-        if gokr-has-label please-boot; then cd ~/gokrazy/bakery && gokr-boot -update_root -require_label=please-boot -set_label=please-merge -bootery_url=$BOOTERY_URL; fi
+        if gokr-has-label please-boot; then cd ~/gokrazy/bakery && gokr-boot -update_root -require_label=please-boot -set_label=please-boot-kernel-rpi -bootery_url=$BOOTERY_URL; fi
+        # Switch to kernel.rpi for please-boot-kernel-rpi
+        sed -i 's|"KernelPackage": "[^"]*"|"KernelPackage": "github.com/gokrazy/kernel.rpi"|' ~/gokrazy/bakery/config.json
+        if gokr-has-label please-boot-kernel-rpi; then cd ~/gokrazy/bakery && gokr-boot -update_root -require_label=please-boot-kernel-rpi -set_label=please-merge -bootery_url=$BOOTERY_URL; fi
 
     - name: Amend Pull Request
       env:
