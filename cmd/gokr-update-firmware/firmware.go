@@ -25,7 +25,7 @@ var (
 
 // Git commit hash of https://github.com/raspberrypi/firmware to take
 // firmware files from.
-const firmwareRef = "56306e81b6701ad72f2fb2a1ff1b543c1d4de332"
+const firmwareRef = "73879f6c4de809efb09a7c8926b2a29f977ce251"
 
 type contentEntry struct {
 	Name   string `json:"name"`
